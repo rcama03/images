@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------------------
+# Style preset: "manhwa finance" — semi-realistic Korean webtoon look
+#
+# Inspired by the aspirational money/lifestyle illustration style common on
+# finance YouTube channels: soft cel shading, muted cinematic palette,
+# a recurring stylized East Asian protagonist, detailed soft-painted settings.
+#
+# HOW TO GET A CONSISTENT CHARACTER ACROSS EVERY VIDEO:
+#   1. Generate ONE "character sheet" image you like (front view, neutral pose)
+#      using the `style_preamble` below.
+#   2. Save it, then pass it as the reference on every run:
+#        python run.py ... --config styles/manhwa_finance.yaml \
+#                          --style-image assets/my_character.png
+#      In reference mode each frame is generated to match that character + style.
+#
+# Usage:
+#   python run.py --script s.txt --voiceover vo.mp3 --out out.mp4 \
+#       --config styles/manhwa_finance.yaml
+# ---------------------------------------------------------------------------
+
+style_preamble: >
+  Semi-realistic Korean manhwa / webtoon-style digital illustration. Soft cel
+  shading with smooth gradients and minimal hard outlines. Muted, slightly
+  desaturated naturalistic color palette with a soft cinematic color grade and
+  gentle ambient lighting. Characters are lightly stylized with slightly large
+  heads relative to their bodies, clean and expressive faces. The main character
+  is a young East Asian man in his late twenties with short, neatly side-parted
+  black hair and a calm, quietly confident expression, wearing smart
+  business-casual clothing (a light grey collared shirt) or a dark tailored suit
+  depending on the scene. Background characters share the same art style and are
+  drawn slightly smaller. Detailed but softly painted environments. Cinematic
+  composition, no on-image text, no captions, no watermarks, no logos.
+
+style_suffix: >
+  Maintain the exact same character design, facial features, hairstyle, art
+  style, line quality, shading and color grade as the reference across every
+  image in the series, so the whole video looks like one consistent production.
+
+# Point this at YOUR character sheet for locked consistency (or pass --style-image).
+style_image: null
+
+image:
+  model: gpt-image-1
+  size: 1536x1024     # 3:2 landscape; ffmpeg crops to 16:9 for video
+  quality: high
+
+video:
+  resolution: 1920x1080
+  fps: 30
+  transition: crossfade
+  transition_seconds: 0.6
+  ken_burns: true
+  subtitles: false
+
+whisper:
+  model: base
+  language: null
+
+scenes:
+  max_words_per_scene: 40
+  min_seconds_per_scene: 2.0

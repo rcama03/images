@@ -67,6 +67,41 @@ Generated images are cached in the work directory, so re-running (e.g. to tweak 
 - A **style preamble** (in the config) is prepended to every scene prompt — e.g. *"flat vector illustration, muted pastel palette, thick outlines, soft grain"*.
 - Optionally pass `--style-image`: the pipeline then uses `gpt-image-1`'s image-edit mode so each frame is rendered **to match that reference**. This is the strongest lever for a single coherent look.
 
+## Matching a specific channel's art style
+
+Style presets live in `styles/`. The included `styles/manhwa_finance.yaml`
+reproduces the semi-realistic Korean-webtoon look common on finance/lifestyle
+channels (soft cel shading, muted cinematic palette, a recurring stylized
+protagonist).
+
+The reliable way to keep **one consistent character across every video** is a
+reference image:
+
+```bash
+# 1. Create your channel's character ONCE (make it your own, not a clone):
+python make_character.py \
+    --config styles/manhwa_finance.yaml \
+    --describe "young man, late 20s, short side-parted black hair, calm confident look, grey collared shirt" \
+    --out assets/my_character.png
+
+# 2. Reuse it on every video — each frame is generated to match it:
+python run.py --script s.txt --voiceover vo.mp3 --out out.mp4 \
+    --config styles/manhwa_finance.yaml \
+    --style-image assets/my_character.png
+```
+
+To make your own preset, copy `config.example.yaml` (or the style file) and edit
+the `style_preamble` / `style_suffix` — that text is what defines the look.
+
+> **Note on the bold thumbnail text + arrows** (e.g. "YOU QUIT."): that's a
+> *thumbnail overlay* added in an image editor, not part of the generated
+> frames. Keep `no on-image text` in the style prompt and add titles separately.
+
+> **A note on style:** art styles themselves aren't copyrightable and are widely
+> shared, but cloning another creator's exact character/likeness can read as a
+> knock-off. Give your channel its own distinct character — it's safer and makes
+> consistency easier to control.
+
 ## Defining scenes
 
 By default the script is split into scenes on **blank lines** (paragraphs). You can also force explicit breaks with a line containing only `---`:
