@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Pipeline outputs / caches
+output/
+*.work/
+*.mp4
+*.srt
+
+# Secrets
+.env

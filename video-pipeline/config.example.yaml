@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------
+# video-pipeline configuration
+#
+# Everything here can also be overridden on the command line.
+# Copy this file, tweak it, and pass it with --config.
+# ---------------------------------------------------------------------------
+
+# The single most important knob: the visual style applied to EVERY frame.
+# Be specific and consistent — this is what holds the look together.
+style_preamble: >
+  Flat vector illustration, muted pastel color palette, soft grain texture,
+  thick clean outlines, gentle lighting, cinematic composition, no text,
+  no watermarks.
+
+# Appended after the scene description (good for camera/lighting hints).
+style_suffix: >
+  Consistent art style across the whole series of images.
+
+# Optional reference image. If set, gpt-image-1 generates each frame to MATCH
+# this image's style (tightest consistency). Leave null to rely on the
+# preamble alone. Can also be passed via --style-image.
+style_image: null
+
+# --- Image generation -------------------------------------------------------
+image:
+  model: gpt-image-1
+  # gpt-image-1 sizes: 1024x1024, 1536x1024 (landscape), 1024x1536 (portrait), auto
+  size: 1536x1024
+  quality: high          # low | medium | high | auto
+
+# --- Video output -----------------------------------------------------------
+video:
+  resolution: 1920x1080
+  fps: 30
+  transition: crossfade  # crossfade | none
+  transition_seconds: 0.6
+  ken_burns: true        # slow pan/zoom on each still
+  subtitles: false       # burn word-synced subtitles into the video
+
+# --- Transcription ----------------------------------------------------------
+whisper:
+  model: base            # tiny | base | small | medium | large-v3
+  language: null         # e.g. "en"; null = auto-detect
+
+# --- Scene splitting --------------------------------------------------------
+scenes:
+  # Maximum words of narration a single image is allowed to cover. Longer
+  # paragraphs are split by sentence to keep images changing often enough.
+  max_words_per_scene: 45
+  # Minimum seconds an image stays on screen (avoids flicker on short lines).
+  min_seconds_per_scene: 1.5
